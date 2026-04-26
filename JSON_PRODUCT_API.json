@@ -1,0 +1,175 @@
+{
+  "api": {
+    "base_url": "/api/products",
+    "database": {
+      "type": "SQLite3",
+      "file": "products.db",
+      "table": "products",
+      "schema": {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "product": "TEXT NOT NULL",
+        "price": "REAL NOT NULL",
+        "created_at": "TEXT DEFAULT (datetime('now'))"
+      }
+    },
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "description": "Retrieve all products",
+        "request": {
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "products": [
+                {
+                  "id": 1,
+                  "product": "Sample Product",
+                  "price": 9.99,
+                  "created_at": "2024-01-01 00:00:00"
+                }
+              ],
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{id}",
+        "description": "Retrieve a single product by ID",
+        "request": {
+          "params": { "id": "integer" },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "product": {
+                "id": 1,
+                "product": "Sample Product",
+                "price": 9.99,
+                "created_at": "2024-01-01 00:00:00"
+              }
+            }
+          }
+        },
+        "errors": [
+          { "status": 404, "message": "Product with id {id} not found." }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/products",
+        "description": "Create a new product",
+        "request": {
+          "body": {
+            "product": "string (required)",
+            "price": "number (required)"
+          }
+        },
+        "response": {
+          "status": 201,
+          "body": {
+            "status": 201,
+            "success": true,
+            "data": {
+              "message": "Product created successfully.",
+              "product": {
+                "id": 1,
+                "product": "Sample Product",
+                "price": 9.99,
+                "created_at": "2024-01-01 00:00:00"
+              }
+            }
+          }
+        },
+        "errors": [
+          { "status": 400, "message": "Field \"product\" is required." },
+          { "status": 400, "message": "Field \"price\" is required." },
+          { "status": 400, "message": "Field \"price\" must be a number." }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/products/{id}",
+        "description": "Update an existing product by ID",
+        "request": {
+          "params": { "id": "integer (required)" },
+          "body": {
+            "product": "string (optional)",
+            "price": "number (optional)"
+          }
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "message": "Product updated successfully.",
+              "product": {
+                "id": 1,
+                "product": "Updated Product",
+                "price": 19.99,
+                "created_at": "2024-01-01 00:00:00"
+              }
+            }
+          }
+        },
+        "errors": [
+          { "status": 400, "message": "Product ID is required in the URL." },
+          { "status": 400, "message": "Field \"price\" must be a number." },
+          { "status": 404, "message": "Product with id {id} not found." }
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/products/{id}",
+        "description": "Delete a product by ID",
+        "request": {
+          "params": { "id": "integer (required)" },
+          "body": null
+        },
+        "response": {
+          "status": 200,
+          "body": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "message": "Product with id {id} deleted successfully.",
+              "deleted": {
+                "id": 1,
+                "product": "Sample Product",
+                "price": 9.99,
+                "created_at": "2024-01-01 00:00:00"
+              }
+            }
+          }
+        },
+        "errors": [
+          { "status": 400, "message": "Product ID is required in the URL." },
+          { "status": 404, "message": "Product with id {id} not found." }
+        ]
+      }
+    ],
+    "global_errors": [
+      { "status": 404, "message": "Route not found." },
+      { "status": 405, "message": "Method not allowed." }
+    ],
+    "headers": {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    }
+  }
+}
